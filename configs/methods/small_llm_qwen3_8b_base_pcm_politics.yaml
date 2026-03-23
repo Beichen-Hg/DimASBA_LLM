@@ -1,0 +1,13 @@
+task: small_llm_va
+tag: small_llm_qwen3_8b_base_pcm_politics
+track: B
+lang: pcm
+domain: politics
+data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/pcm
+train_file: pcm_politics_train_task1.jsonl
+dev_file: pcm_politics_dev_task1.jsonl
+test_file: pcm_politics_test_task1.jsonl
+input_format: instruction_va_v1
+max_len: 192
+small_llm:
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base

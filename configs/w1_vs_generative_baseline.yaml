@@ -1,0 +1,121 @@
+# Fair comparison: Generative baseline with same architecture as W1
+# This proves the necessity of regression interface over generation
+
+amp: true
+amp_dtype: bf16
+arousal_anti_collapse:
+  enabled: false
+
+# Same auxiliary data as W1
+auxiliary_data:
+  enabled: true
+  loss_weight: 1.0
+  sources:
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/eng
+    domain: restaurant
+    lang: eng
+    track: A
+    train_file: eng_restaurant_train_alltasks.jsonl
+    weight: 1.0
+  - data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/deu
+    domain: politics
+    lang: deu
+    track: B
+    train_file: deu_politics_train_task1.jsonl
+    weight: 1.0
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/eng
+    domain: laptop
+    lang: eng
+    track: A
+    train_file: eng_laptop_train_alltasks.jsonl
+    weight: 1.0
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+    domain: laptop
+    lang: zho
+    track: A
+    train_file: zho_laptop_train_alltasks.jsonl
+    weight: 1.0
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/ukr
+    domain: restaurant
+    lang: ukr
+    track: A
+    train_file: ukr_restaurant_train_alltasks.jsonl
+    weight: 1.0
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+    domain: restaurant
+    lang: zho
+    track: A
+    train_file: zho_restaurant_train_alltasks.jsonl
+    weight: 1.0
+  - data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/eng
+    domain: environmental_protection
+    lang: eng
+    track: B
+    train_file: eng_environmental_protection_train_task1.jsonl
+    weight: 1.0
+
+batch_size: 1
+data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/jpn
+dev_file: jpn_hotel_dev_task1.jsonl
+device: cuda:0
+dataloader_num_workers: 0
+dataloader_persistent_workers: false
+domain: hotel
+eval_dataloader_num_workers: 0
+eval_dataloader_persistent_workers: false
+eval_batch_size: 1
+
+# Same freeze strategy as W1
+freeze_until: 24
+
+grad_accum: 8
+grad_clip: 1.0
+lang: jpn
+
+# Same LoRA config as W1
+lora:
+  alpha: 32
+  bias: none
+  dropout: 0.05
+  enabled: true
+  rank: 16
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  task_type: causal_lm  # Different from W1's feature_extraction
+
+lr: 0.0002
+max_len: 192
+n_epochs: 4
+recipe_name: w1_vs_generative_baseline
+run_test: false
+save_full_backbone_checkpoint: false
+scheduler: cosine
+seed: 42
+
+# Generative configuration
+small_llm:
+  local_files_only: true
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  torch_dtype: bfloat16
+  gradient_checkpointing: true
+
+generative:
+  prompt_mode: chat
+  system_prompt: "Instruction: Output one pair [valence#arousal] for the sentiment toward the target aspect in the text. Both values must be real numbers on a 1 to 9 scale. Valence: 1 = most negative, 9 = most positive. Arousal: 1 = calm or low intensity, 9 = excited or high intensity. Return only [valence#arousal]."
+  user_prompt_template: "Text: {text}\nAspect Term: {aspect}"
+  max_new_tokens: 32
+  temperature: 0.3
+  top_p: 0.9
+
+tag: w1_vs_generative_baseline
+task: small_llm_va_generative  # KEY DIFFERENCE: generative instead of regression
+test_file: jpn_hotel_test_task1.jsonl
+track: A
+train_file: jpn_hotel_train_alltasks.jsonl
+va_calibration: false
+va_target_normalization: true
+warmup_ratio: 0.1
+weight_decay: 0.01

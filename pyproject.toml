@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dimabsa2026"
+version = "0.2.0"
+description = "DimABSA2026 (SemEval-2026 Task 3) aspect-level VA regression system"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "transformers>=4.30",
+    "datasets>=2.14",
+    "sentencepiece",
+    "tokenizers",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "scipy",
+    "tqdm",
+    "pyyaml",
+    "pytest",
+]
+
+[project.optional-dependencies]
+dev = ["ruff"]
+extra = ["hdbscan", "pot"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--ignore=legacy"
+
+[tool.ruff]
+line-length = 120

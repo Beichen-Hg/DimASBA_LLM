@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS/editor noise
+.DS_Store
+.vscode/
+
+# Local environments
+.venv/
+venv/
+
+# Experiment artifacts
+logs/
+reports/
+outputs/cache/
+outputs/runs/
+outputs/evals/
+outputs/launchers/
+outputs/logs/
+outputs/tmp/
+
+# Generated local files
+*.log
+*.pid

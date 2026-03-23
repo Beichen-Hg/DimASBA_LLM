@@ -1,0 +1,96 @@
+amp: true
+amp_dtype: bf16
+auxiliary_data:
+  enabled: true
+  sources:
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/jpn
+    domain: hotel
+    lang: jpn
+    track: A
+    train_file: jpn_hotel_train_alltasks.jsonl
+  - data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/deu
+    domain: politics
+    lang: deu
+    track: B
+    train_file: deu_politics_train_task1.jsonl
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/eng
+    domain: laptop
+    lang: eng
+    track: A
+    train_file: eng_laptop_train_alltasks.jsonl
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+    domain: laptop
+    lang: zho
+    track: A
+    train_file: zho_laptop_train_alltasks.jsonl
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/ukr
+    domain: restaurant
+    lang: ukr
+    track: A
+    train_file: ukr_restaurant_train_alltasks.jsonl
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+    domain: restaurant
+    lang: zho
+    track: A
+    train_file: zho_restaurant_train_alltasks.jsonl
+  - data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/eng
+    domain: environmental_protection
+    lang: eng
+    track: B
+    train_file: eng_environmental_protection_train_task1.jsonl
+batch_size: 4
+data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/eng
+dev_file: eng_restaurant_dev_task1.jsonl
+device: auto
+domain: restaurant
+eval_batch_size: 4
+freeze_until: 0
+generative:
+  add_eos_token: true
+  decimal_places: 2
+  do_sample: false
+  failure_policy: neutral
+  loss_scope: full_sequence
+  max_new_tokens: 12
+  num_beams: 1
+  prompt_mode: plain
+  prompt_template: "{aspect} : {text}\n"
+  temperature: 0.0
+grad_accum: 1
+grad_clip: 1.0
+lang: eng
+lora:
+  alpha: 32
+  bias: none
+  dropout: 0.05
+  enabled: true
+  rank: 16
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+lr: 1.0e-05
+max_len: 256
+n_epochs: 8
+recipe_name: official_mimic_qwen3_8b_eng_restaurant_generative_4bit_bs4_aspect_colon_fullseq_lr1e5_ep8_w1w2data
+run_test: true
+scheduler: linear
+seed: 42
+small_llm:
+  gradient_checkpointing: true
+  local_files_only: true
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  quantization:
+    bnb_4bit_compute_dtype: bf16
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_use_double_quant: true
+    load_in_4bit: true
+  torch_dtype: bfloat16
+tag: official_mimic_qwen3_8b_eng_restaurant_generative_4bit_bs4_aspect_colon_fullseq_lr1e5_ep8_w1w2data
+task: small_llm_va_generative
+test_file: eng_restaurant_test_task1.jsonl
+track: A
+train_file: eng_restaurant_train_alltasks.jsonl
+warmup_ratio: 0.1
+weight_decay: 0.01

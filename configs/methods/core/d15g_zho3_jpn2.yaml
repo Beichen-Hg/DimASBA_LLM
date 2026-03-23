@@ -1,0 +1,78 @@
+# D15g: D11 best (zho×3) + jpn×2 combined
+# Tests whether jpn cross-lingual data adds value on top of same-language aux.
+task: dimasr
+track: B
+lang: zho
+domain: environmental_protection
+data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/zho
+train_file: zho_environmental_protection_train_task1.jsonl
+dev_file: zho_environmental_protection_dev_task1.jsonl
+test_file: zho_environmental_protection_test_task1.jsonl
+encoder:
+  model_name: FacebookAI/xlm-roberta-large
+  hidden_dim: 1024
+  pooling: mean
+max_len: 128
+loss: mse
+input_format: aspect_sep_text
+n_epochs: 5
+lr: 1.0e-05
+batch_size: 16
+weight_decay: 0.01
+warmup_ratio: 0.1
+scheduler: cosine
+grad_clip: 1.0
+pretrain_from: outputs/runs/20260224_083017_tune_B_ml192_L1
+tag: d15g_zho3_jpn2
+va_calibration: true
+teacher:
+  enabled: true
+  artifact_path: outputs/teacher_artifacts/multilang_teacher_v2_round2.jsonl
+  variant: explanation_aware
+  loss_weight: 0.05
+  loss_mode: mse
+  warmup_epochs: 0
+  use_confidence: false
+  weighting:
+    enabled: false
+va_region_weight:
+  enabled: true
+  weights:
+    V_low_A_low: 1.5
+    V_low_A_mid: 1.0
+    V_low_A_high: 2.0
+    V_mid_A_low: 2.5
+    V_mid_A_mid: 2.0
+    V_mid_A_high: 3.0
+    V_high_A_low: 1.0
+    V_high_A_mid: 0.6
+    V_high_A_high: 1.0
+auxiliary_data:
+  enabled: true
+  loss_weight: 0.3
+  sources:
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+      train_file: zho_finance_train_task1.jsonl
+      track: A
+      lang: zho
+      domain: finance
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+      train_file: zho_restaurant_train_alltasks.jsonl
+      track: A
+      lang: zho
+      domain: restaurant
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+      train_file: zho_laptop_train_alltasks.jsonl
+      track: A
+      lang: zho
+      domain: laptop
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/jpn
+      train_file: jpn_finance_train_task1.jsonl
+      track: A
+      lang: jpn
+      domain: finance
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/jpn
+      train_file: jpn_hotel_train_alltasks.jsonl
+      track: A
+      lang: jpn
+      domain: hotel

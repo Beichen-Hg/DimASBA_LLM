@@ -1,0 +1,21 @@
+# Training configuration
+seed: 42
+device: "auto"  # auto: auto-select free GPU; cuda: use cuda; cpu: use CPU
+batch_size: 8
+lr: 0.001
+n_epochs: 3
+int_weight: 0.5
+int_mode: "regression"  # regression or distribution
+distill_weight: 0.3
+goemo_ratio: 0.5
+tag: "baseline"
+
+# Joint training
+n_rounds: 2
+n_epochs_stage1: 2
+n_epochs_stage2: 2
+n_clusters: 4
+cluster_weight: 0.3
+
+lang: "eng"
+filter_unclear: false

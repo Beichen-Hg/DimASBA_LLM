@@ -1,0 +1,51 @@
+amp: true
+amp_dtype: bf16
+batch_size: 1
+data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/jpn
+dev_file: jpn_hotel_dev_task1.jsonl
+device: auto
+domain: hotel
+eval_batch_size: 8
+freeze_until: 0
+generative:
+  add_eos_token: true
+  decimal_places: 2
+  do_sample: false
+  failure_policy: neutral
+  max_new_tokens: 12
+  num_beams: 1
+  prompt_template: "Instruction: Predict the valence and arousal of the identified aspect in the sentence on a scale from 1 to 9.\nReturn only one bracketed pair in the format [valence#arousal].\n\nText: {text}\n\nAspect Term: {aspect}\n\nAnswer:"
+  temperature: 0.0
+grad_accum: 4
+grad_clip: 1.0
+lang: jpn
+lora:
+  alpha: 32
+  bias: none
+  dropout: 0.05
+  enabled: true
+  rank: 16
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+lr: 0.00002
+max_len: 256
+n_epochs: 5
+recipe_name: official_aligned_qwen3_jpn_hotel_generative
+run_test: true
+scheduler: linear
+seed: 42
+small_llm:
+  gradient_checkpointing: true
+  local_files_only: true
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  torch_dtype: bfloat16
+tag: official_aligned_qwen3_jpn_hotel_generative
+task: small_llm_va_generative
+test_file: jpn_hotel_test_task1.jsonl
+track: A
+train_file: jpn_hotel_train_alltasks.jsonl
+warmup_ratio: 0.1
+weight_decay: 0.01

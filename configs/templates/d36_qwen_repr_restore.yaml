@@ -1,0 +1,291 @@
+llm_repr_defaults:
+  enabled: true
+  proj_dim: 256
+  fusion: concat
+  dropout: 0.1
+  mmap: true
+  model_name: Qwen/Qwen3-8B-Base
+  model_path: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  base_sidecar_root: outputs/llm_repr/qwen3_8b_base
+  merged_train_root: outputs/llm_repr/qwen3_8b_base_d36
+configs:
+  d36_stage1_eastasia:
+    path: configs/methods/d36_stage1_eastasia.yaml
+    train_sources:
+    - zho_env
+    - zho_finance
+    - zho_restaurant
+    - zho_laptop
+    - jpn_finance
+    - jpn_hotel
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base_d36/d36_stage1_eastasia/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/zho_env/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/zho_env/test
+  d36_stage2_indoeuropean:
+    path: configs/methods/d36_stage2_indoeuropean.yaml
+    train_sources:
+    - zho_env
+    - zho_finance
+    - zho_restaurant
+    - zho_laptop
+    - jpn_finance
+    - jpn_hotel
+    - eng_env
+    - eng_laptop
+    - eng_restaurant
+    - deu_politics
+    - rus_restaurant
+    - ukr_restaurant
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base_d36/d36_stage2_indoeuropean/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/zho_env/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/zho_env/test
+  d36_stage3_unified:
+    path: configs/methods/d36_stage3_unified.yaml
+    train_sources:
+    - zho_env
+    - zho_finance
+    - zho_restaurant
+    - zho_laptop
+    - jpn_finance
+    - jpn_hotel
+    - eng_env
+    - eng_laptop
+    - eng_restaurant
+    - deu_politics
+    - rus_restaurant
+    - ukr_restaurant
+    - swa_politics
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base_d36/d36_stage3_unified/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/zho_env/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/zho_env/test
+  d36_eval_zho_finance:
+    path: configs/methods/d36_eval_zho_finance.yaml
+    train_sources:
+    - zho_finance
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base/zho_finance/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/zho_finance/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/zho_finance/test
+  d36_eval_zho_restaurant:
+    path: configs/methods/d36_eval_zho_restaurant.yaml
+    train_sources:
+    - zho_restaurant
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base/zho_restaurant/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/zho_restaurant/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/zho_restaurant/test
+  d36_eval_zho_laptop:
+    path: configs/methods/d36_eval_zho_laptop.yaml
+    train_sources:
+    - zho_laptop
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base/zho_laptop/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/zho_laptop/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/zho_laptop/test
+  d36_eval_eng_environmental_protection:
+    path: configs/methods/d36_eval_eng_environmental_protection.yaml
+    train_sources:
+    - eng_env
+    - zho_finance
+    - zho_restaurant
+    - zho_laptop
+    - jpn_finance
+    - jpn_hotel
+    - eng_laptop
+    - eng_restaurant
+    - deu_politics
+    - rus_restaurant
+    - ukr_restaurant
+    - swa_politics
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base_d36/d36_eval_eng_environmental_protection/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/eng_env/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/eng_env/test
+  d36_eval_eng_restaurant:
+    path: configs/methods/d36_eval_eng_restaurant.yaml
+    train_sources:
+    - eng_restaurant
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base/eng_restaurant/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/eng_restaurant/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/eng_restaurant/test
+  d36_eval_eng_laptop:
+    path: configs/methods/d36_eval_eng_laptop.yaml
+    train_sources:
+    - eng_laptop
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base/eng_laptop/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/eng_laptop/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/eng_laptop/test
+  d36_eval_jpn_finance:
+    path: configs/methods/d36_eval_jpn_finance.yaml
+    train_sources:
+    - jpn_finance
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base/jpn_finance/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/jpn_finance/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/jpn_finance/test
+  d36_eval_jpn_hotel:
+    path: configs/methods/d36_eval_jpn_hotel.yaml
+    train_sources:
+    - jpn_hotel
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base/jpn_hotel/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/jpn_hotel/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/jpn_hotel/test
+  d36_eval_deu_politics:
+    path: configs/methods/d36_eval_deu_politics.yaml
+    train_sources:
+    - deu_politics
+    - zho_finance
+    - zho_restaurant
+    - zho_laptop
+    - jpn_finance
+    - jpn_hotel
+    - eng_env
+    - eng_laptop
+    - eng_restaurant
+    - rus_restaurant
+    - ukr_restaurant
+    - swa_politics
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base_d36/d36_eval_deu_politics/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/deu_politics/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/deu_politics/test
+  d36_eval_rus_restaurant:
+    path: configs/methods/d36_eval_rus_restaurant.yaml
+    train_sources:
+    - rus_restaurant
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base/rus_restaurant/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/rus_restaurant/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/rus_restaurant/test
+  d36_eval_ukr_restaurant:
+    path: configs/methods/d36_eval_ukr_restaurant.yaml
+    train_sources:
+    - ukr_restaurant
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base/ukr_restaurant/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/ukr_restaurant/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/ukr_restaurant/test
+  d36_eval_swa_politics:
+    path: configs/methods/d36_eval_swa_politics.yaml
+    train_sources:
+    - swa_politics
+    - zho_finance
+    - zho_restaurant
+    - zho_laptop
+    - jpn_finance
+    - jpn_hotel
+    - eng_env
+    - eng_laptop
+    - eng_restaurant
+    - deu_politics
+    - rus_restaurant
+    - ukr_restaurant
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base_d36/d36_eval_swa_politics/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/swa_politics/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/swa_politics/test
+  d36_eval_pcm_politics:
+    path: configs/methods/d36_eval_pcm_politics.yaml
+    train_sources:
+    - pcm_politics
+    - zho_finance
+    - zho_restaurant
+    - zho_laptop
+    - jpn_finance
+    - jpn_hotel
+    - eng_env
+    - eng_laptop
+    - eng_restaurant
+    - rus_restaurant
+    - ukr_restaurant
+    - swa_politics
+    llm_repr:
+      enabled: true
+      proj_dim: 256
+      fusion: concat
+      dropout: 0.1
+      mmap: true
+      train_dir: outputs/llm_repr/qwen3_8b_base_d36/d36_eval_pcm_politics/train
+      dev_dir: outputs/llm_repr/qwen3_8b_base/pcm_politics/dev
+      test_dir: outputs/llm_repr/qwen3_8b_base/pcm_politics/test

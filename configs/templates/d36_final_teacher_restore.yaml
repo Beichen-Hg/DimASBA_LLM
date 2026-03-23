@@ -1,0 +1,32 @@
+# D36 final-teacher restore template.
+# This artifact list mirrors the current multi-artifact teacher setup used by the
+# D36r all-teacher runs. If you later promote newer teacher artifacts, update the
+# paths here and then rerun `python scripts/restore_d36_final_teacher.py --write`.
+teacher:
+  artifact_paths:
+    - outputs/teacher_artifacts/zho/teacher_preds_expl_v3_pilot100_no_think.jsonl
+    - outputs/teacher_artifacts/jpn/teacher_preds_expl_v3_finance_train_no_think.jsonl
+    - outputs/teacher_artifacts/jpn/teacher_preds_expl_v3_hotel_train_no_think.jsonl
+    - outputs/teacher_artifacts/eng/teacher_preds_expl.jsonl
+    - outputs/teacher_artifacts/deu/teacher_preds_expl_v3_train_no_think.jsonl
+    - outputs/teacher_artifacts/rus/teacher_preds_expl_v3_train_no_think.jsonl
+    - outputs/teacher_artifacts/ukr/teacher_preds_expl_v3_train_no_think.jsonl
+    - outputs/teacher_artifacts/swa/teacher_preds_expl_v3_train_no_think.jsonl
+  channel_weights:
+    a: 1.0
+    v: 1.0
+  enabled: true
+  loss_weight: 0.05
+  loss_mode: mse
+  ramp_epochs: 0
+
+stages:
+  d36_stage1_eastasia:
+    path: configs/methods/d36_stage1_eastasia.yaml
+    warmup_epochs: 1
+  d36_stage2_indoeuropean:
+    path: configs/methods/d36_stage2_indoeuropean.yaml
+    warmup_epochs: 1
+  d36_stage3_unified:
+    path: configs/methods/d36_stage3_unified.yaml
+    warmup_epochs: 0

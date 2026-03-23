@@ -1,0 +1,24 @@
+name: brighter-bd
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+    - torch>=2.0
+    - transformers>=4.30
+    - datasets>=2.14
+    - sentencepiece
+    - tokenizers
+    - numpy
+    - pandas
+    - scikit-learn
+    - scipy
+    - tqdm
+    - pyyaml
+    - pytest
+    - ruff
+    # Optional (code degrades gracefully if missing)
+    - hdbscan
+    - pot

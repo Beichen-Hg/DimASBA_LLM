@@ -1,0 +1,78 @@
+amp: true
+amp_dtype: bf16
+batch_size: 4
+cluster_weight: 0.3
+data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/deu
+dev_file: deu_politics_dev_task1.jsonl
+device: auto
+distill_weight: 0.3
+domain: politics
+encoder:
+  hidden_dim: 1024
+  model_name: FacebookAI/xlm-roberta-large
+  pooling: mean
+eval_batch_size: 4
+filter_unclear: false
+freeze_until: 0
+generative:
+  add_eos_token: true
+  decimal_places: 2
+  do_sample: false
+  failure_policy: neutral
+  max_new_tokens: 12
+  num_beams: 1
+  prompt_mode: chat
+  system_prompt: 'Instruction: The output will be a pair of real numbers [valence#arousal]
+    representing the sentiment toward the identified aspect in the sentence, where
+    both values are on a scale from 1 to 9. Valence: 1 = most negative, 9 = most positive;
+    Arousal: 1 = calm/low intensity, 9 = excited/high intensity. Provide your response
+    in the format of a Python list: [valence#arousal]'
+  temperature: 0.0
+  user_prompt_template: 'Text: {text}
+
+    Aspect Term: {aspect}'
+goemo_ratio: 0.5
+grad_accum: 1
+grad_clip: 1.0
+int_mode: regression
+int_weight: 0.5
+lang: deu
+lora:
+  alpha: 32
+  bias: none
+  dropout: 0.05
+  enabled: true
+  rank: 16
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+lr: 2.0e-05
+max_len: 256
+n_clusters: 4
+n_epochs: 5
+n_epochs_stage1: 2
+n_epochs_stage2: 2
+n_rounds: 2
+recipe_name: official_mimic_qwen3_8b_deu_politics_generative_4bit_bs4_rerun
+run_test: true
+scheduler: linear
+seed: 42
+small_llm:
+  gradient_checkpointing: true
+  local_files_only: true
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  quantization:
+    bnb_4bit_compute_dtype: bf16
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_use_double_quant: true
+    load_in_4bit: true
+  torch_dtype: bfloat16
+tag: official_mimic_qwen3_8b_deu_politics_generative_4bit_bs4_rerun
+task: small_llm_va_generative
+test_file: deu_politics_test_task1.jsonl
+track: B
+train_file: deu_politics_train_task1.jsonl
+warmup_ratio: 0.1
+weight_decay: 0.01

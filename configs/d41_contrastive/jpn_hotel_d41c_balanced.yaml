@@ -1,0 +1,136 @@
+amp: true
+amp_dtype: bf16
+arousal_anti_collapse:
+  enabled: false
+auxiliary_data:
+  enabled: true
+  loss_weight: 0.8
+  sources:
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/eng
+    domain: restaurant
+    lang: eng
+    track: A
+    train_file: eng_restaurant_train_alltasks.jsonl
+    weight: 0.35
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+    domain: restaurant
+    lang: zho
+    track: A
+    train_file: zho_restaurant_train_alltasks.jsonl
+    weight: 0.12
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/eng
+    domain: laptop
+    lang: eng
+    track: A
+    train_file: eng_laptop_train_alltasks.jsonl
+    weight: 0.18
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+    domain: laptop
+    lang: zho
+    track: A
+    train_file: zho_laptop_train_alltasks.jsonl
+    weight: 0.22
+  - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/ukr
+    domain: restaurant
+    lang: ukr
+    track: A
+    train_file: ukr_restaurant_train_alltasks.jsonl
+    weight: 0.5
+  - data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/deu
+    domain: politics
+    lang: deu
+    track: B
+    train_file: deu_politics_train_task1.jsonl
+    weight: 1.0
+batch_size: 1
+cluster_weight: 0.3
+data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/jpn
+dev_file: jpn_hotel_dev_task1.jsonl
+device: auto
+distill_weight: 0.3
+domain: hotel
+dual_head_mlp:
+  branch_hidden: 256
+  dropout: 0.1
+  shared_hidden: 512
+encoder:
+  hidden_dim: 1024
+  model_name: FacebookAI/xlm-roberta-large
+  pooling: mean
+eval_batch_size: 1
+filter_unclear: false
+freeze_until: 24
+goemo_ratio: 0.5
+grad_accum: 4
+grad_clip: 1.0
+head_type: dual_mlp
+input_format: instruction_va_v1
+int_mode: regression
+int_weight: 0.5
+lang: jpn
+lora:
+  alpha: 32
+  bias: none
+  dropout: 0.05
+  enabled: true
+  rank: 16
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  task_type: feature_extraction
+loss: huber
+lr: 0.0002
+max_len: 192
+mix_strategy: uniform
+n_clusters: 4
+n_epochs: 3
+n_epochs_stage1: 2
+n_epochs_stage2: 2
+n_rounds: 2
+pretrain_from: outputs/runs/20260312_100341_smallllm_stage1_20260312_100337_clean_shared_seed42_seed42
+pretrain_load:
+  load_backbone: true
+  load_head: never
+recipe_name: jpn_hotel_d41c_balanced
+run_test: false
+save_full_backbone_checkpoint: false
+scheduler: cosine
+seed: 42
+small_llm:
+  feature_dropout: 0.1
+  gradient_checkpointing: true
+  local_files_only: true
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  pooling: gated_last_mean
+  prompt_template: 'You are a multilingual valence-arousal regression backbone.
+
+    Read the text and the target aspect, then produce a hidden representation for
+    continuous affect prediction.
+
+    Aspect: {aspect}
+
+    Text: {text}'
+  torch_dtype: bfloat16
+tag: jpn_hotel_d41c_balanced
+task: small_llm_va
+teacher:
+  enabled: false
+test_file: jpn_hotel_test_task1.jsonl
+track: A
+train_file: jpn_hotel_train_alltasks.jsonl
+va_calibration: false
+va_region_cls:
+  a_boundaries:
+  - 6.0
+  - 6.6
+  dropout: 0.1
+  enabled: true
+  v_boundaries:
+  - 5.0
+  - 7.0
+  weight: 0.05
+va_target_normalization: true
+warmup_ratio: 0.1
+weight_decay: 0.01

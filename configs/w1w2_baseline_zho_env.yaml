@@ -1,0 +1,65 @@
+# W1+W2 Baseline for zho_environmental_protection
+# Same as W3 but WITHOUT valence_sharpening
+
+task: small_llm_va
+track: A
+data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/zho
+train_file: zho_environmental_protection_train_task1.jsonl
+dev_file: zho_environmental_protection_dev_task1.jsonl
+test_file: zho_environmental_protection_test_task1.jsonl
+
+# Base W1+W2 checkpoint
+pretrain_from: outputs/runs/20260318_034311_search8_qwen3_w2_stage2_seed42
+
+# Model config
+small_llm:
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  torch_dtype: bfloat16
+  local_files_only: true
+  gradient_checkpointing: true
+  quantization:
+    load_in_4bit: true
+    bnb_4bit_compute_dtype: bf16
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_use_double_quant: true
+
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+# Training
+lr: 2.0e-05
+batch_size: 1
+eval_batch_size: 1
+n_epochs: 3
+grad_accum: 4
+grad_clip: 1.0
+warmup_ratio: 0.1
+weight_decay: 0.01
+scheduler: linear
+amp: true
+amp_dtype: bf16
+
+# W1: Ordinal regression
+arousal_anti_collapse:
+  enabled: true
+  mode: ordinal
+  loss_weight: 0.3
+  boundaries: [4.8, 5.2, 5.5, 6.0]
+  ordinal_temperature: 0.5
+
+# W2: Quantile head
+arousal_quantile:
+  enabled: true
+  weight: 0.3
+  quantiles: [0.1, 0.25, 0.5, 0.75, 0.9]
+  dropout: 0.1
+  use_median_inference: false
+
+tag: w1w2_baseline_zho_env
+recipe_name: w1w2_baseline_zho_env
+seed: 42

@@ -1,0 +1,86 @@
+amp: true
+amp_dtype: bf16
+arousal_anti_collapse:
+  enabled: false
+auxiliary_data:
+  enabled: false
+batch_size: 1
+data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/jpn
+dataloader_num_workers: 0
+dataloader_persistent_workers: false
+dev_file: jpn_hotel_dev_task1.jsonl
+device: auto
+domain: hotel
+dual_head_mlp:
+  branch_hidden: 256
+  dropout: 0.1
+  shared_hidden: 512
+eval_batch_size: 1
+eval_dataloader_num_workers: 0
+eval_dataloader_persistent_workers: false
+freeze_until: 24
+grad_accum: 4
+grad_clip: 1.0
+head_type: dual_mlp
+input_format: instruction_va_v1
+lang: jpn
+lds:
+  enabled: true
+  focus_dim: a
+  kernel_sigma: 4.0
+  reweight: sqrt_inv
+lora:
+  alpha: 32
+  bias: none
+  dropout: 0.05
+  enabled: true
+  rank: 16
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  task_type: feature_extraction
+loss: huber
+lr: 0.0002
+max_len: 192
+n_epochs: 1
+pretrain_from: outputs/runs/20260318_034311_search8_qwen3_w2_stage2_seed42
+pretrain_load:
+  load_backbone: true
+  load_head: always
+recipe_name: w3_lds_lds_a_sqrt_s4
+run_test: true
+save_full_backbone_checkpoint: false
+scheduler: cosine
+seed: 42
+small_llm:
+  feature_dropout: 0.1
+  gradient_checkpointing: true
+  local_files_only: true
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  pooling: gated_last_mean
+  prompt_template: 'You are a multilingual valence-arousal regression backbone.
+
+
+    Read the text and the target aspect, then produce a hidden representation for
+
+    continuous affect prediction.
+
+
+    Aspect: {aspect}
+
+
+    Text: {text}'
+  torch_dtype: bfloat16
+tag: w3_lds_lds_a_sqrt_s4
+task: small_llm_va
+teacher:
+  enabled: false
+test_file: jpn_hotel_test_task1.jsonl
+track: A
+train_file: jpn_hotel_train_alltasks.jsonl
+va_calibration: false
+va_target_normalization: true
+warmup_ratio: 0.1
+weight_decay: 0.01

@@ -1,0 +1,11 @@
+{
+  "num_samples": 558,
+  "num_ok": 558,
+  "num_parse_failed": 0,
+  "num_rejected": 0,
+  "model_name": "/home/zolihkmu/proposal/project/outputs/cache/hf_models/Qwen__Qwen3-8B-Base",
+  "prompt_version": "v2",
+  "temperature": 0.3,
+  "max_new_tokens": 512,
+  "failure_policy": "neutral"
+}

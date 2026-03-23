@@ -1,0 +1,13 @@
+task: small_llm_va
+tag: small_llm_qwen3_8b_base_zho_laptop
+track: A
+lang: zho
+domain: laptop
+data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+train_file: zho_laptop_train_alltasks.jsonl
+dev_file: zho_laptop_dev_task1.jsonl
+test_file: zho_laptop_test_task1.jsonl
+input_format: instruction_va_v1
+max_len: 192
+small_llm:
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base

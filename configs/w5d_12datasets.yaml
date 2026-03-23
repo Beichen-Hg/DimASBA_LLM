@@ -1,0 +1,126 @@
+# W5d: Distributional VA with 12-dataset training
+
+task: small_llm_va
+track: A
+
+# Main dataset: empty placeholder
+data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/jpn
+train_file: empty_placeholder.jsonl
+dev_file: jpn_hotel_dev_task1.jsonl
+
+# Start from W2 checkpoint
+pretrain_from: outputs/runs/20260318_034311_search8_qwen3_w2_stage2_seed42
+
+# 12 datasets in auxiliary_data
+auxiliary_data:
+  enabled: true
+  loss_weight: 1.0
+  sources:
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/eng
+      train_file: eng_restaurant_train_alltasks.jsonl
+      lang: eng
+      domain: restaurant
+      track: A
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/deu
+      train_file: deu_politics_train_task1.jsonl
+      lang: deu
+      domain: politics
+      track: B
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/eng
+      train_file: eng_laptop_train_alltasks.jsonl
+      lang: eng
+      domain: laptop
+      track: A
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+      train_file: zho_laptop_train_alltasks.jsonl
+      lang: zho
+      domain: laptop
+      track: A
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/ukr
+      train_file: ukr_restaurant_train_alltasks.jsonl
+      lang: ukr
+      domain: restaurant
+      track: A
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+      train_file: zho_restaurant_train_alltasks.jsonl
+      lang: zho
+      domain: restaurant
+      track: A
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/jpn
+      train_file: jpn_hotel_train_alltasks.jsonl
+      lang: jpn
+      domain: hotel
+      track: A
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/jpn
+      train_file: jpn_finance_train_task1.jsonl
+      lang: jpn
+      domain: finance
+      track: A
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/rus
+      train_file: rus_restaurant_train_alltasks.jsonl
+      lang: rus
+      domain: restaurant
+      track: A
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+      train_file: zho_finance_train_task1.jsonl
+      lang: zho
+      domain: finance
+      track: A
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/zho
+      train_file: zho_environmental_protection_train_task1.jsonl
+      lang: zho
+      domain: environmental_protection
+      track: B
+      weight: 1.0
+    - data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/pcm
+      train_file: pcm_politics_train_task1.jsonl
+      lang: pcm
+      domain: politics
+      track: B
+      weight: 1.0
+
+small_llm:
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  torch_dtype: bfloat16
+  local_files_only: true
+  gradient_checkpointing: true
+
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+lr: 1.0e-05
+batch_size: 1
+eval_batch_size: 1
+n_epochs: 5
+grad_accum: 4
+grad_clip: 1.0
+warmup_ratio: 0.1
+weight_decay: 0.01
+scheduler: linear
+amp: true
+amp_dtype: bf16
+
+distributional_va:
+  enabled: true
+  label_smoothing_std: 0.2
+  weight: 1.0
+
+tag: w5d_12datasets
+recipe_name: w5d_12datasets
+seed: 42
+

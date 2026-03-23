@@ -1,0 +1,69 @@
+# Test official prompt format from paper
+task: small_llm_va_generative
+track: A
+lang: zho
+domain: laptop
+
+# Data
+data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/zho
+train_file: zho_laptop_train_alltasks.jsonl
+dev_file: zho_laptop_dev_task1.jsonl
+test_file: zho_laptop_test_task1.jsonl
+run_test: true
+
+# Model - same as before
+small_llm:
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  torch_dtype: bfloat16
+  local_files_only: true
+  gradient_checkpointing: true
+  quantization:
+    load_in_4bit: true
+    bnb_4bit_compute_dtype: bf16
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_use_double_quant: true
+
+# LoRA - same as before
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+
+# Training - same as official paper
+lr: 2.0e-05
+batch_size: 4
+eval_batch_size: 4
+n_epochs: 5
+grad_accum: 1
+grad_clip: 1.0
+warmup_ratio: 0.1
+weight_decay: 0.01
+scheduler: linear
+amp: true
+amp_dtype: bf16
+device: auto
+seed: 42
+max_len: 256
+
+# Official prompt format (chat mode)
+generative:
+  prompt_mode: chat
+  system_prompt: "Instruction: The output will be a pair of real numbers [valence#arousal] representing the sentiment toward the identified aspect in the sentence, where both values are on a scale from 1 to 9. Valence: 1 = most negative, 9 = most positive; Arousal: 1 = calm/low intensity, 9 = excited/high intensity.\nProvide your response in the format of a Python list: [valence#arousal]"
+  user_prompt_template: "Text: {text}\nAspect Term: {aspect}"
+  add_eos_token: true
+  decimal_places: 2
+  do_sample: false
+  num_beams: 1
+  temperature: 0.0
+  max_new_tokens: 12
+  failure_policy: neutral
+
+tag: test_official_prompt_zho_laptop
+recipe_name: test_official_prompt_zho_laptop

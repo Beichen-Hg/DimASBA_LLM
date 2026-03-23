@@ -1,0 +1,13 @@
+task: small_llm_va
+tag: small_llm_qwen3_8b_base_rus_restaurant
+track: A
+lang: rus
+domain: restaurant
+data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/rus
+train_file: rus_restaurant_train_alltasks.jsonl
+dev_file: rus_restaurant_dev_task1.jsonl
+test_file: rus_restaurant_test_task1.jsonl
+input_format: instruction_va_v1
+max_len: 192
+small_llm:
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base

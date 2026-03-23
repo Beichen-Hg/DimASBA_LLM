@@ -1,0 +1,55 @@
+# W5b: Distributional VA with longer training and lower LR
+# More epochs + lower learning rate for stability
+
+task: small_llm_va
+track: A
+data_dir: data/DimABSA2026/task-dataset/track_b/subtask_1/zho
+train_file: zho_environmental_protection_train_task1.jsonl
+dev_file: zho_environmental_protection_dev_task1.jsonl
+test_file: zho_environmental_protection_test_task1.jsonl
+
+# Base W1+W2 checkpoint
+pretrain_from: outputs/runs/20260318_034311_search8_qwen3_w2_stage2_seed42
+
+# Model config
+small_llm:
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  torch_dtype: bfloat16
+  local_files_only: true
+  gradient_checkpointing: true
+  quantization:
+    load_in_4bit: true
+    bnb_4bit_compute_dtype: bf16
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_use_double_quant: true
+
+lora:
+  enabled: true
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+# Training - ADJUSTED
+lr: 1.0e-05  # Lower LR for stability (was 2e-5)
+batch_size: 1
+eval_batch_size: 1
+n_epochs: 5  # More epochs (was 3)
+grad_accum: 4
+grad_clip: 1.0
+warmup_ratio: 0.1
+weight_decay: 0.01
+scheduler: linear
+amp: true
+amp_dtype: bf16
+
+# Distributional prediction
+distributional_va:
+  enabled: true
+  label_smoothing_std: 0.2  # Less smoothing (was 0.3)
+  weight: 1.0
+
+tag: w5b_distributional_tuned
+recipe_name: w5b_distributional_tuned
+seed: 42

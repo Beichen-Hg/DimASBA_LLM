@@ -1,0 +1,100 @@
+# Sweep configuration for multi-seed experiments
+# ============================================================
+# 分层结构:
+#   Layer 1  — Baseline 调参 (Track A / Track B)
+#   Layer 2  — D7 Teacher distillation
+#   Layer 3  — D8/D9 Region weight + Calibration + Synthetic
+#   Layer 4  — D10 Contrastive learning ablation
+#   Layer 5  — D11 Auxiliary data (当前最优)
+#   Layer 6  — D12-D14 Cross-lingual / A-expansion
+# ============================================================
+seeds: [42, 123, 456, 789, 1024]
+
+experiments:
+  # ============================================================
+  # Layer 1: Baseline 调参
+  # ============================================================
+
+  - tag: "dimabsa_asr"
+    config: "configs/methods/dimabsa_asr.yaml"
+
+  - tag: "dimstance_asr"
+    config: "configs/methods/dimstance_asr.yaml"
+
+  - tag: "tune_B_ml192_L1"
+    config: "configs/methods/tune_B_ml192_L1.yaml"
+
+  # ============================================================
+  # Layer 2: D7 Teacher distillation (ZHO Track B)
+  # ============================================================
+
+  - tag: "d7_zho_glm5_lam005"
+    config: "configs/methods/d7_zho_glm5_lam005.yaml"
+
+  # ============================================================
+  # Layer 3: D8/D9 Region weight + Calibration + Synthetic
+  # ============================================================
+
+  - tag: "d8_zho_region_lam005"
+    config: "configs/methods/d8_zho_region_lam005.yaml"
+
+  - tag: "d9c_cal_zho_v2"
+    config: "configs/methods/d9c_cal_zho_v2.yaml"
+
+  - tag: "d9c_synth_zho"
+    config: "configs/methods/d9c_synth_zho.yaml"
+
+  # ============================================================
+  # Layer 4: D10 Region weight ablation
+  # ============================================================
+
+  - tag: "d10_rw_uniform"
+    config: "configs/methods/d10_rw_uniform.yaml"
+
+  # ============================================================
+  # Layer 5: D11 Auxiliary data (当前最优线)
+  # ============================================================
+
+  - tag: "d11_aux_zho_all"
+    config: "configs/methods/d11_aux_zho_all.yaml"
+
+  - tag: "d11_aux_zho_fin"
+    config: "configs/methods/d11_aux_zho_fin.yaml"
+
+  # ============================================================
+  # Layer 6: D12-D14 Cross-lingual / A-expansion
+  # ============================================================
+
+  - tag: "d12_supported_langs_ep8"
+    config: "configs/methods/d12_supported_langs_ep8.yaml"
+
+  - tag: "d13b_huber_wa2"
+    config: "configs/methods/d13b_huber_wa2.yaml"
+
+  - tag: "d14a_jpn_finance"
+    config: "configs/methods/d14a_jpn_finance.yaml"
+
+  - tag: "d14b_jpn_hotel"
+    config: "configs/methods/d14b_jpn_hotel.yaml"
+
+  - tag: "d14c_eng_laptop"
+    config: "configs/methods/d14c_eng_laptop.yaml"
+
+  # ============================================================
+  # Layer 7: D15 Cross-lingual isolation (★当前最优线)
+  # ============================================================
+
+  - tag: "d15d_no_aux"
+    config: "configs/methods/d15d_no_aux.yaml"
+
+  - tag: "d15a_jpn_finance"
+    config: "configs/methods/d15a_jpn_finance.yaml"
+
+  - tag: "d15b_jpn_hotel"
+    config: "configs/methods/d15b_jpn_hotel.yaml"
+
+  - tag: "d15f_jpn_both"
+    config: "configs/methods/d15f_jpn_both.yaml"
+
+  - tag: "d15g_zho3_jpn2"
+    config: "configs/methods/d15g_zho3_jpn2.yaml"

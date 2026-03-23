@@ -1,0 +1,5 @@
+# Model configuration
+encoder:
+  model_name: "FacebookAI/xlm-roberta-large"
+  pooling: "mean"  # mean or cls
+  hidden_dim: 1024

@@ -1,0 +1,3 @@
+gpu0_jpn_hotel: 532081
+gpu2_zho_laptop: 532082
+gpu3_eng_restaurant: 532084

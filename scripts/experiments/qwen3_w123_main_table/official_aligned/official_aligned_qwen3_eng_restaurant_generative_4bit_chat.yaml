@@ -1,0 +1,58 @@
+amp: true
+amp_dtype: bf16
+batch_size: 1
+data_dir: data/DimABSA2026/task-dataset/track_a/subtask_1/eng
+dev_file: eng_restaurant_dev_task1.jsonl
+device: auto
+domain: restaurant
+eval_batch_size: 8
+freeze_until: 0
+generative:
+  add_eos_token: true
+  decimal_places: 2
+  do_sample: false
+  failure_policy: neutral
+  max_new_tokens: 12
+  num_beams: 1
+  prompt_mode: chat
+  system_prompt: "Instruction: Output one pair [valence#arousal] for the sentiment toward the target aspect in the sentence. Both values must be real numbers on a scale from 1 to 9. Valence: 1 = most negative, 9 = most positive. Arousal: 1 = calm or low intensity, 9 = excited or high intensity. Return only [valence#arousal]."
+  user_prompt_template: "Text: {text}\nAspect Term: {aspect}"
+  temperature: 0.0
+grad_accum: 4
+grad_clip: 1.0
+lang: eng
+lora:
+  alpha: 32
+  bias: none
+  dropout: 0.05
+  enabled: true
+  rank: 16
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+lr: 0.00002
+max_len: 256
+n_epochs: 5
+recipe_name: official_aligned_qwen3_eng_restaurant_generative_4bit_chat
+run_test: true
+scheduler: linear
+seed: 42
+small_llm:
+  gradient_checkpointing: true
+  local_files_only: true
+  model_name: outputs/cache/hf_models/Qwen__Qwen3-8B-Base
+  torch_dtype: bfloat16
+  quantization:
+    load_in_4bit: true
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_use_double_quant: true
+    bnb_4bit_compute_dtype: bf16
+tag: official_aligned_qwen3_eng_restaurant_generative_4bit_chat
+task: small_llm_va_generative
+test_file: eng_restaurant_test_task1.jsonl
+track: A
+train_file: eng_restaurant_train_alltasks.jsonl
+warmup_ratio: 0.1
+weight_decay: 0.01
